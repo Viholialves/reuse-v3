@@ -2,6 +2,13 @@ import { NextRequest, NextResponse } from "next/server";
 import prisma from "@/src/lib/prisma";
 
 export async function POST(req: NextRequest) {
+
+  const settings = await prisma.settings.findUnique({ where: { setting: "cadTrad" } });
+
+  if(settings.value == "disable"){
+    return NextResponse.json({ error: "Criação de propostas de troca desativado por administrador" }, { status: 400 });
+  }
+
   try {
     const body = await req.json();
 
@@ -14,6 +21,14 @@ export async function POST(req: NextRequest) {
       );
     }
 
+    var statusP = 1;
+
+    const settings = await prisma.settings.findUnique({ where: { setting: "pauseAll" } });
+    if(settings.value == "enable"){
+      statusP = 0;
+      //cria a proposta pausada
+    }
+
     // Cria a proposta de troca
     const troca = await prisma.trades.create({
       data: {
@@ -21,7 +36,7 @@ export async function POST(req: NextRequest) {
         product_id: produto_trocar,
         offered_product_id: produto_oferecido,
         message: observacao || "",
-        status: 1, // inicial
+        status: statusP, // inicial
         created_at: new Date(),
       },
     });

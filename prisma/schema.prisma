@@ -21,6 +21,22 @@ model users {
   user_ratings user_ratings[]
 }
 
+model admins {
+  id              Int      @id @default(autoincrement())
+  email           String   @unique
+  password        String
+  created_at      DateTime @default(now())
+  updated_at      DateTime @updatedAt
+}
+
+model settings {
+  id              Int      @id @default(autoincrement())
+  setting         String   @unique
+  value           String
+  created_at      DateTime @default(now())
+  updated_at      DateTime @updatedAt
+}
+
 model produtos {
   id        Int     @id @default(autoincrement())
   fotos     Json

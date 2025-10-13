@@ -6,6 +6,13 @@ import { writeFile } from "fs/promises";
 import path from "path";
 
 export async function POST(req: Request) {
+
+  const settings = await prisma.settings.findUnique({ where: { setting: "cadUser" } });
+
+  if(settings.value == "disable"){
+    return NextResponse.json({ error: "Cadastro de usuarios desativado por administrador" }, { status: 400 });
+  }
+
   try {
     const formData = await req.formData();
 

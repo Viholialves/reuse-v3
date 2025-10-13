@@ -19,7 +19,7 @@ async function verify(token?: string) {
 export async function middleware(req: NextRequest) {
   const token = req.cookies.get("token")?.value;
   const { pathname } = req.nextUrl;
-  const isAuthPage = pathname.startsWith("/login") || pathname.startsWith("/register");
+  const isAuthPage = pathname.startsWith("/login") || pathname.startsWith("/register") || pathname.startsWith("/login-admin");
 
   const valid = await verify(token);
   //if / => dasherboard

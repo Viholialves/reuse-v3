@@ -91,6 +91,7 @@ export default function DashboardPage() {
 
   const getStatusText = (status: number) => {
     switch(status) {
+      case 0: return "Pausado";
       case 1: return "Pendente";
       case 2: return "Aceito";
       case 3: return "Recusado";
@@ -119,8 +120,12 @@ export default function DashboardPage() {
         method: "POST",
         body:formData
       });
-
-      if (!res.ok) throw new Error("Erro ao cadastrar");
+      
+      if(!res.ok){
+        const data = await res.json();
+        throw new Error(data.error);
+      }
+      
 
       const { produto } = await res.json();
       setNotificacao("✅ Produto cadastrado com sucesso!");
@@ -132,8 +137,7 @@ export default function DashboardPage() {
       setShowCadastro(false);
       setTags([]);
     } catch (err) {
-      console.log(err);
-      setNotificacao("❌ Falha ao cadastrar produto.");
+      setNotificacao(`❌ Falha ao cadastrar produto. ${err}`);
     }
 
     setTimeout(() => setNotificacao(null), 3000);
@@ -1256,7 +1260,7 @@ export default function DashboardPage() {
                     setShowTrade(null);
                   } catch (err) {
                     console.error(err);
-                    setNotificacao("❌ Falha ao criar proposta de Troca.");
+                    setNotificacao("❌ Falha ao criar proposta de Troca.\n "+ err);
                   }
                   //reset trade form
                   setSelectedProdutoTrade(null);

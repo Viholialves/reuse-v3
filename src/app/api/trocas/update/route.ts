@@ -38,6 +38,11 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Proposta não encontrada ou sem permissão" }, { status: 404 });
     }
 
+    if(trade.status == 0){
+      return NextResponse.json({ error: "Proposta pausada por administrador" }, { status: 400 });
+    }
+
+
     // Atualiza o status da trade
     const updatedTrade = await prisma.trades.update({
       where: { id: tradeId },

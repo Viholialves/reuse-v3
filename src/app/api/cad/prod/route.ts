@@ -8,6 +8,12 @@ import { v4 as uuid } from "uuid";
 const uploadDir = path.join(process.cwd(), "public/uploads/products");
 
 export async function POST(req: Request) {
+  const settings = await prisma.settings.findUnique({ where: { setting: "cadProd" } });
+
+  if(settings.value == "disable"){
+    return NextResponse.json({ error: "Cadastro de produtos desativado por administrador" }, { status: 400 });
+  }
+
   try {
     const formData = await req.formData();
 
