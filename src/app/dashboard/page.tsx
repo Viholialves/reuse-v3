@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import logo from "@/public/logo.png";
 import menu from "@/public/menu.png"
 import { motion, AnimatePresence } from "framer-motion";
+import WatsonChat from "@/src/components/WatsonChat";
 import Image from 'next/image';
 import { citys, Estados } from "@/src/components/cidades";
 
@@ -1348,8 +1349,7 @@ export default function DashboardPage() {
           <Image src={menu} alt="menu" width={100} height={100} />
         </button>
       </div>
-
-
+      <WatsonChat/>
     </div>
   );
 }
@@ -1862,8 +1862,8 @@ const tradeDetailModal: { [key: string]: React.CSSProperties } = {
 const fab: { [key: string]: React.CSSProperties } = {
   fabContainer: {
     position: "fixed",
-    bottom: "20px",
-    right: "40px",
+    bottom: "120px",
+    right: "20px",
     zIndex: 1001,
     display: "flex",
     flexDirection: "column",
